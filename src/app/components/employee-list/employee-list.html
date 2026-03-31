@@ -1,0 +1,58 @@
+<div style="width:80%;margin:auto;font-family:Arial">
+
+  <div style="display:flex;justify-content:space-between;margin-bottom:20px">
+    <h2>Employee List</h2>
+
+    <button routerLink="/add"
+      style="background:green;color:white;padding:8px 15px;border:none">
+      + Add Employee
+    </button>
+  </div>
+
+  <table border="1" width="100%" cellpadding="10">
+    
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Salary</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+  <tr *ngFor="let emp of employees">
+    <td>{{ emp.name }}</td>
+    <td>{{ emp.email }}</td>
+    <td>{{ emp.salary }}</td>
+    <td>
+
+     
+      <button 
+        (click)="delete(emp.id)"
+        style="background:red;color:white;border:none;padding:5px 10px;display:block;margin-bottom:5px">
+        Delete
+      </button>
+
+      
+      <button 
+        [routerLink]="['/edit', emp.id]"
+        style="background:orange;color:white;border:none;padding:5px 10px">
+        Edit
+      </button>
+
+    </td>
+  </tr>
+
+  <tr *ngIf="employees.length === 0">
+    <td colspan="4" style="text-align:center">
+      No data found
+    </td>
+  </tr>
+
+</tbody>
+
+  </table>
+
+</div>
